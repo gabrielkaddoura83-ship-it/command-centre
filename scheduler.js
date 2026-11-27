@@ -129,10 +129,8 @@ export function plan({ events, items, now, config = DEFAULT_CONFIG }) {
     while (count < cfg.gym.perWeek) {
       const candidates = days.filter(d => !isGymDay(d));
       // Prefer days that respect the rest rule, then earliest.
-      const ordered = [
-        ...candidates.filter(d => streakIfAdded(d) <= cfg.gym.maxConsecutive),
-        ...candidates.filter(d => streakIfAdded(d) > cfg.gym.maxConsecutive),
-      ];
+      // Rest rule is hard: better one session short than three days in a row.
+      const ordered = candidates.filter(d => streakIfAdded(d) <= cfg.gym.maxConsecutive);
       let placed = null;
       for (const d of ordered) {
         const slot = earliestSlot(d, cfg.gym.from, cfg.gym.to, cfg.gym.minutes * MIN, busy, bufferMs, now);
