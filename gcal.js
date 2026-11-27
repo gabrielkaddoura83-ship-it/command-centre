@@ -99,6 +99,8 @@ export async function listEvents(calId, timeMin, timeMax) {
 export function guessKind(cal) {
   if (/blackboard|learn ultra|\blearn\b/i.test(cal.name)) return 'deadline';
   if (/durham|outlook|timetable|uni/i.test(cal.name)) return 'uni';
+  // The Durham Outlook feed arrives as a subscribed calendar simply called "Calendar".
+  if (cal.name === 'Calendar' && /@import\.calendar\.google\.com$/.test(cal.id || '')) return 'uni';
   return 'google';
 }
 
