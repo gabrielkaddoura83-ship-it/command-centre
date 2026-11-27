@@ -71,6 +71,7 @@ async function load() {
   }
   $('#demo-banner').hidden = !state.demo;
   $('#connect').hidden = !G.enabled();
+  $('#connect-top').hidden = !G.enabled() || !state.demo;
   if (!G.enabled()) $('#demo-banner span').textContent = 'Showing example data. Add your Google client ID in config.js to connect your calendars.';
   $('#signout').hidden = state.demo;
   await reschedule();
@@ -551,9 +552,11 @@ $('#theme-toggle').addEventListener('click', () => {
   const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next; lsSet('cc_theme', next);
 });
-$('#connect').addEventListener('click', async () => {
+const connect = async () => {
   try { await G.signIn(true); state.demo = false; await load(); } catch (e) { toast(e.message); }
-});
+};
+$('#connect').addEventListener('click', connect);
+$('#connect-top').addEventListener('click', connect);
 $('#signout').addEventListener('click', () => { G.signOut(); state.demo = true; state.moves = []; load(); });
 
 const savedTheme = lsGet('cc_theme', null);

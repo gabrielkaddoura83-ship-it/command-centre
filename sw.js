@@ -1,5 +1,5 @@
 // Offline shell: cache the app files; network-first so updates show up straight away.
-const CACHE = 'cc-v1';
+const CACHE = 'cc-v2';
 const SHELL = ['./', 'index.html', 'styles.css', 'main.js', 'scheduler.js', 'weather.js', 'gcal.js', 'store.js', 'mock.js', 'config.js', 'manifest.webmanifest', 'icons/icon.svg'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });

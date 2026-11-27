@@ -28,7 +28,7 @@ const toMin = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 6
 
 /** Build the planner config from the user's saved settings (shared by web app and laptop sync). */
 export function configFromSettings(s = {}) {
-  const cfg = structuredClone(DEFAULT_CONFIG);
+  const cfg = JSON.parse(JSON.stringify(DEFAULT_CONFIG)); // structuredClone is missing on older iOS Safari
   if (s.gymPerWeek != null) cfg.gym.perWeek = +s.gymPerWeek;
   if (s.gymFrom) cfg.gym.from = toMin(s.gymFrom);
   if (s.gymTo) cfg.gym.to = toMin(s.gymTo);
